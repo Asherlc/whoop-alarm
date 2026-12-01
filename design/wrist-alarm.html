@@ -1,0 +1,418 @@
+<div id="wrist-alarm-review" aria-label="Wrist Alarm mockups">
+  <style>
+    #wrist-alarm-review {
+      color-scheme: light dark;
+      --alarm-screen: light-dark(#f2f4ee, #111713);
+      --alarm-paper: light-dark(#fcfdf8, #1b231e);
+      --alarm-ink: light-dark(#18261e, #edf6ec);
+      --alarm-muted: light-dark(#4b6053, #a4b5a7);
+      --alarm-line: light-dark(#dce4d9, #344139);
+      --alarm-hero: light-dark(#1c3b2d, #1b3c2d);
+      --alarm-hero-low: light-dark(#274c39, #234837);
+      --alarm-hero-text: light-dark(#f5faf1, #f1fbf3);
+      --alarm-mint: light-dark(#c4edab, #c2efa9);
+      --alarm-action: light-dark(#254d38, #bfe9a9);
+      --alarm-action-ink: light-dark(#fcfff9, #183321);
+      --alarm-soft: light-dark(#e2eddd, #2a3d2f);
+      font: 16px/1.35 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    }
+    #wrist-alarm-review [hidden] { display: none !important; }
+    #wrist-alarm-review .alarm-stage {
+      display: grid;
+      justify-items: center;
+      align-content: start;
+      min-block-size: 572px;
+      padding: 14px 10px 18px;
+    }
+    #wrist-alarm-review .alarm-phone {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 364px;
+      min-width: 0;
+      min-height: 545px;
+      display: flex;
+      flex-direction: column;
+      padding: 13px 16px 12px;
+      color: var(--alarm-ink);
+      background: var(--alarm-screen);
+      border: 1px solid var(--alarm-line);
+      border-radius: 33px;
+      box-shadow: 0 12px 32px color-mix(in srgb, var(--alarm-ink) 12%, transparent);
+    }
+    #wrist-alarm-review .alarm-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: 9px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    #wrist-alarm-review .alarm-status-icons { display: flex; align-items: center; gap: 6px; }
+    #wrist-alarm-review .alarm-status-icons svg { width: 15px; height: 15px; }
+    #wrist-alarm-review .alarm-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 16px 0 12px;
+    }
+    #wrist-alarm-review .alarm-nav h2 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      font-weight: 680;
+    }
+    #wrist-alarm-review .alarm-connection {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 0 9px;
+      background: transparent;
+      border: 0;
+      color: var(--alarm-muted);
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    #wrist-alarm-review .alarm-connection[data-connected="true"] {
+      background: var(--alarm-soft);
+      color: var(--alarm-ink);
+    }
+    #wrist-alarm-review .alarm-connection svg { width: 14px; height: 14px; }
+    #wrist-alarm-review .alarm-content { display: grid; align-content: start; gap: 11px; }
+    #wrist-alarm-review .alarm-focus {
+      padding: 20px 17px;
+      border-radius: 23px;
+      color: var(--alarm-hero-text);
+      background: linear-gradient(148deg, var(--alarm-hero-low), var(--alarm-hero) 86%);
+    }
+    #wrist-alarm-review .alarm-focus-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--alarm-mint);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    #wrist-alarm-review .alarm-focus-title svg { width: 17px; height: 17px; }
+    #wrist-alarm-review .alarm-time {
+      margin-top: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+      font-size: clamp(43px, 11vw, 65px);
+      line-height: 1.04;
+      font-weight: 625;
+      letter-spacing: -.08em;
+      font-variant-numeric: tabular-nums;
+    }
+    #wrist-alarm-review .alarm-time strong { font: inherit; }
+    #wrist-alarm-review .alarm-time span {
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: .04em;
+    }
+    #wrist-alarm-review .alarm-time[data-word="true"] {
+      font-size: 28px;
+      letter-spacing: -.04em;
+    }
+    #wrist-alarm-review .alarm-date { margin-top: 5px; font-size: 13px; }
+    #wrist-alarm-review .alarm-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+    }
+    #wrist-alarm-review .alarm-button, #wrist-alarm-review .alarm-text-action {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 45px;
+      padding: 6px 9px;
+      box-sizing: border-box;
+      border: 1px solid var(--alarm-line);
+      border-radius: 13px;
+      background: var(--alarm-paper);
+      color: var(--alarm-ink);
+      font: 600 13px/1.25 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      text-wrap: balance;
+    }
+    #wrist-alarm-review .alarm-button[data-main] {
+      background: var(--alarm-action);
+      border-color: transparent;
+      color: var(--alarm-action-ink);
+    }
+    #wrist-alarm-review .alarm-button:disabled, #wrist-alarm-review .alarm-text-action:disabled { opacity: .45; }
+    #wrist-alarm-review .alarm-button svg, #wrist-alarm-review .alarm-text-action svg { width: 15px; height: 15px; flex: none; }
+    #wrist-alarm-review .alarm-routine {
+      padding: 11px 12px 7px;
+      background: var(--alarm-paper);
+      border: 1px solid var(--alarm-line);
+      border-radius: 16px;
+    }
+    #wrist-alarm-review .alarm-routine-head { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+    #wrist-alarm-review .alarm-routine-label { font-size: 16px; font-weight: 650; letter-spacing: -.02em; }
+    #wrist-alarm-review .alarm-routine-detail { font-size: 12px; color: var(--alarm-muted); margin-top: 2px; }
+    #wrist-alarm-review .alarm-text-action {
+      min-height: 44px;
+      padding-inline: 3px;
+      border: 0;
+      background: transparent;
+    }
+    #wrist-alarm-review .alarm-week {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin: 10px 0 6px;
+      padding: 0;
+      list-style: none;
+    }
+    #wrist-alarm-review .alarm-week li {
+      min-height: 33px;
+      display: grid;
+      place-content: center;
+      border-radius: 9px;
+      background: var(--alarm-soft);
+      color: var(--alarm-ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    #wrist-alarm-review .alarm-week li[data-weekend="true"] {
+      background: transparent;
+      color: var(--alarm-muted);
+    }
+    #wrist-alarm-review .alarm-week li[data-today="true"] { background: var(--alarm-action); color: var(--alarm-action-ink); }
+    #wrist-alarm-review .alarm-week[data-skipped="true"] li[data-today="true"] {
+      background: transparent;
+      box-shadow: inset 0 0 0 1px var(--alarm-line);
+      color: var(--alarm-muted);
+      text-decoration: line-through;
+    }
+    #wrist-alarm-review .alarm-week[data-off="true"] li { background: transparent; color: var(--alarm-muted); }
+    #wrist-alarm-review .alarm-next-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 8px;
+      background: var(--alarm-hero);
+      color: var(--alarm-hero-text);
+      padding: 14px 12px;
+      border-radius: 17px;
+    }
+    #wrist-alarm-review .alarm-next-card .alarm-date { margin: 0; color: var(--alarm-mint); }
+    #wrist-alarm-review .alarm-next-card .alarm-time { font-size: 32px; gap: 4px; margin: 0; justify-content: flex-end; }
+    #wrist-alarm-review .alarm-next-card .alarm-time span { font-size: 12px; }
+    #wrist-alarm-review .alarm-next-card .alarm-time[data-word="true"] { font-size: 20px; }
+    #wrist-alarm-review .alarm-next-card .alarm-focus-title { color: var(--alarm-hero-text); margin-bottom: 3px; }
+    #wrist-alarm-review .alarm-live {
+      min-height: 19px;
+      margin: 0 2px;
+      color: var(--alarm-muted);
+      font-size: 12px;
+    }
+    #wrist-alarm-review .alarm-home {
+      margin: auto auto 0;
+      padding-top: 14px;
+      width: 103px;
+    }
+    #wrist-alarm-review .alarm-home::after {
+      content: "";
+      display: block;
+      height: 4px;
+      border-radius: 8px;
+      background: var(--alarm-ink);
+    }
+    #wrist-alarm-review .alarm-sheet {
+      box-sizing: border-box;
+      width: min(325px, calc(100% - 32px));
+      border: 1px solid var(--alarm-line);
+      border-radius: 19px;
+      background: var(--alarm-paper);
+      color: var(--alarm-ink);
+      padding: 17px;
+    }
+    #wrist-alarm-review .alarm-sheet::backdrop { background: color-mix(in srgb, var(--alarm-hero) 45%, transparent); }
+    #wrist-alarm-review .alarm-sheet h3 { margin: 0 0 12px; font-size: 19px; font-weight: 650; }
+    #wrist-alarm-review .alarm-sheet label { display: flex; justify-content: space-between; gap: 7px; align-items: center; font-size: 14px; }
+    #wrist-alarm-review .alarm-sheet input { font: inherit; min-width: 0; min-height: 41px; color: var(--alarm-ink); }
+    #wrist-alarm-review .alarm-sheet-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    @media (max-width: 335px) {
+      #wrist-alarm-review .alarm-stage { padding-inline: 5px; min-block-size: 595px; }
+      #wrist-alarm-review .alarm-phone { padding-inline: 12px; }
+    }
+  </style>
+  <div class="viz-carousel viz-dotted-background" aria-label="Wrist Alarm screen designs">
+    <section class="alarm-stage" data-variant="Alarm first" aria-label="Alarm first">
+      <article class="alarm-phone" aria-label="Wrist Alarm">
+        <div class="alarm-status" aria-hidden="true">
+          <span>6:42</span>
+          <span class="alarm-status-icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span>
+        </div>
+        <header class="alarm-nav">
+          <h2>Wrist Alarm</h2>
+          <button class="alarm-connection cursor-interaction" type="button" data-action="connection" data-connected="true">
+            <i data-lucide="bluetooth" aria-hidden="true"></i><span data-device>WHOOP connected</span>
+          </button>
+        </header>
+        <main class="alarm-content">
+          <div class="alarm-focus">
+            <div class="alarm-focus-title"><i data-lucide="alarm-clock" aria-hidden="true"></i><span data-heading>Next alarm</span></div>
+            <div class="alarm-time" data-time aria-live="polite"><strong>7:00</strong><span>AM</span></div>
+            <div class="alarm-date" data-date>Today, Mon, Nov 30</div>
+          </div>
+          <div class="alarm-actions">
+            <button class="alarm-button cursor-interaction" type="button" data-action="main" data-main><span data-main-label>Skip today</span></button>
+            <button class="alarm-button cursor-interaction" type="button" data-action="edit"><i data-lucide="pencil" aria-hidden="true"></i>Edit alarm</button>
+          </div>
+          <div class="alarm-routine">
+            <div class="alarm-routine-head">
+              <div><div class="alarm-routine-label">Repeat</div><div class="alarm-routine-detail" data-schedule>Weekdays</div></div>
+              <button class="alarm-text-action cursor-interaction" type="button" data-action="toggle" data-toggle>Turn off</button>
+            </div>
+          </div>
+          <p class="alarm-live" data-live role="status"></p>
+        </main>
+        <div class="alarm-home" aria-hidden="true"></div>
+      </article>
+    </section>
+    <section class="alarm-stage" data-variant="Schedule first" aria-label="Schedule first" hidden>
+      <article class="alarm-phone" aria-label="Wrist Alarm schedule">
+        <div class="alarm-status" aria-hidden="true">
+          <span>6:42</span>
+          <span class="alarm-status-icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span>
+        </div>
+        <header class="alarm-nav">
+          <h2>Wake schedule</h2>
+          <button class="alarm-connection cursor-interaction" type="button" data-action="connection" data-connected="true">
+            <i data-lucide="bluetooth" aria-hidden="true"></i><span data-device>WHOOP connected</span>
+          </button>
+        </header>
+        <main class="alarm-content">
+          <div class="alarm-routine">
+            <div class="alarm-routine-head">
+              <div><div class="alarm-routine-label" data-schedule>Weekdays</div><div class="alarm-routine-detail" data-schedule-time>7:00 AM</div></div>
+              <button class="alarm-text-action cursor-interaction" type="button" data-action="edit">Edit schedule</button>
+            </div>
+            <ul class="alarm-week" aria-label="Recurring wake days">
+              <li data-today="true" aria-label="Monday">M</li><li aria-label="Tuesday">T</li><li aria-label="Wednesday">W</li>
+              <li aria-label="Thursday">T</li><li aria-label="Friday">F</li><li data-weekend="true" aria-label="Saturday, off">S</li>
+              <li data-weekend="true" aria-label="Sunday, off">S</li>
+            </ul>
+          </div>
+          <div class="alarm-next-card">
+            <div><div class="alarm-focus-title" data-heading>Next alarm</div><div class="alarm-date" data-date>Today, Mon, Nov 30</div></div>
+            <div class="alarm-time" data-time aria-live="polite"><strong>7:00</strong><span>AM</span></div>
+          </div>
+          <button class="alarm-button cursor-interaction" type="button" data-action="main" data-main><span data-main-label>Skip today</span></button>
+          <button class="alarm-text-action cursor-interaction" type="button" data-action="toggle" data-toggle>Turn off schedule</button>
+          <p class="alarm-live" data-live role="status"></p>
+        </main>
+        <div class="alarm-home" aria-hidden="true"></div>
+      </article>
+    </section>
+  </div>
+  <dialog class="alarm-sheet" aria-labelledby="alarm-edit-title">
+    <h3 id="alarm-edit-title">Edit wake time</h3>
+    <label>Wake time <input type="time" required value="07:00"></label>
+    <div class="alarm-sheet-actions">
+      <button class="alarm-button cursor-interaction" type="button" data-action="cancel">Cancel</button>
+      <button class="alarm-button cursor-interaction" type="button" data-action="save" data-main>Save</button>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const root = document.getElementById('wrist-alarm-review');
+      const screens = Array.from(root.querySelectorAll('.alarm-phone'));
+      const editor = root.querySelector('.alarm-sheet');
+      const field = editor.querySelector('input');
+      const state = { scenario: 'Scheduled', wakeTime: '07:00' };
+
+      function render() {
+        const disconnected = state.scenario === 'Disconnected';
+        const off = state.scenario === 'Schedule off';
+        const skipped = state.scenario === 'Skipped today';
+        const dismissed = state.scenario === 'Dismissed';
+        const ringing = state.scenario === 'Vibrating';
+        const [hour, minute] = state.wakeTime.split(':').map(Number);
+        const clock = (hour % 12 || 12) + ':' + String(minute).padStart(2, '0');
+        const period = hour < 12 ? 'AM' : 'PM';
+        const date = skipped || dismissed ? 'Tomorrow, Tue, Dec 1' : 'Today, Mon, Nov 30';
+        const title = ringing ? 'Vibrating now' : 'Next alarm';
+        const main = disconnected ? 'Connect strap' : ringing ? 'Stop vibration' : skipped ? 'Undo skip' : off ? 'Turn on schedule' : 'Skip today';
+
+        for (const screen of screens) {
+          const device = screen.querySelector('[data-device]');
+          device.textContent = disconnected ? 'Strap disconnected' : 'WHOOP connected';
+          device.parentElement.dataset.connected = String(!disconnected);
+          device.parentElement.setAttribute('aria-label', disconnected ? 'Connect WHOOP' : 'Disconnect WHOOP');
+          screen.querySelector('[data-heading]').textContent = title;
+          const time = screen.querySelector('[data-time]');
+          time.querySelector('strong').textContent = disconnected ? 'Unavailable' : off ? 'Off' : clock;
+          time.querySelector('span').textContent = period;
+          time.querySelector('span').hidden = disconnected || off;
+          time.dataset.word = String(disconnected || off);
+          screen.querySelector('[data-date]').textContent = disconnected ? 'Connect to read alarm' : off ? '' : date;
+          screen.querySelector('[data-schedule]').textContent = off ? 'Schedule off' : 'Weekdays';
+          const scheduleTime = screen.querySelector('[data-schedule-time]');
+          if (scheduleTime) scheduleTime.textContent = clock + ' ' + period;
+          const week = screen.querySelector('.alarm-week');
+          if (week) {
+            week.dataset.skipped = String(skipped);
+            week.dataset.off = String(off);
+            week.querySelector('[data-today]').setAttribute('aria-label', skipped ? 'Monday, skipped today' : 'Monday');
+          }
+          screen.querySelector('[data-main-label]').textContent = main;
+          screen.querySelector('[data-action="main"]').hidden = dismissed;
+          screen.querySelector('[data-action="edit"]').disabled = disconnected || ringing;
+          const toggle = screen.querySelector('[data-toggle]');
+          toggle.textContent = off ? 'Turn on' : scheduleTime ? 'Turn off schedule' : 'Turn off';
+          toggle.disabled = disconnected || ringing;
+          screen.querySelector('[data-live]').textContent = skipped ? 'Skipped today. Weekday schedule stays on.'
+            : dismissed ? 'Vibration stopped. Weekday schedule stays on.' : '';
+        }
+      }
+
+      root.addEventListener('click', (event) => {
+        const action = event.target.closest('button[data-action]')?.dataset.action;
+        if (action === 'connection') {
+          state.scenario = state.scenario === 'Disconnected' ? 'Scheduled' : 'Disconnected';
+        } else if (action === 'edit') {
+          field.value = state.wakeTime;
+          editor.showModal();
+          return;
+        } else if (action === 'cancel') {
+          editor.close();
+          return;
+        } else if (action === 'save') {
+          if (!field.reportValidity()) return;
+          state.wakeTime = field.value;
+          editor.close();
+        } else if (action === 'toggle') {
+          state.scenario = state.scenario === 'Schedule off' ? 'Scheduled' : 'Schedule off';
+        } else if (action === 'main') {
+          if (state.scenario === 'Vibrating') state.scenario = 'Dismissed';
+          else if (state.scenario === 'Scheduled') state.scenario = 'Skipped today';
+          else state.scenario = 'Scheduled';
+        } else {
+          return;
+        }
+        render();
+      });
+      render();
+      if (globalThis.Tweak) {
+        const tweak = new Tweak({ container: root, onChange: render });
+        tweak.addSelect(state, 'scenario', {
+          label: 'Alarm state',
+          options: ['Scheduled', 'Skipped today', 'Vibrating', 'Dismissed', 'Disconnected', 'Schedule off']
+        });
+      }
+    })();
+  </script>
+</div>

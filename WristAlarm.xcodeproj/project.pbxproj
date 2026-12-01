@@ -1,0 +1,387 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		263B8141FD534943A85148D9 /* RecurringAlarmModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D64ED8816044517882182FF /* RecurringAlarmModel.swift */; };
+		5AEDC70B7DFC6871041EB96F /* WristAlarmApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 709C88CF18C0C0AF53EA3E04 /* WristAlarmApp.swift */; };
+		6CEDB408591B4C75DDFBF5C3 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1EE1CCD6C7B1274F98970099 /* Foundation.framework */; };
+		77DBA157FB1AFA7FCBE8E85C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1D69FD37F7BB64C1A4CDED9 /* ContentView.swift */; };
+		B1DBUILD456789ABCDEF123456 /* DofekAccount.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D123456789ABCDEF123456 /* DofekAccount.swift */; };
+		C5998103407B4DF3A5488182 /* DofekAccountSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4639A6F4A8EE4D55A02AB61D /* DofekAccountSheet.swift */; };
+		C369F5130C4E2D7F0F44A405 /* WhoopBLE in Frameworks */ = {isa = PBXBuildFile; productRef = 849F004C62FA5A738E883724 /* WhoopBLE */; };
+		D4EA8AA8B8262B53C500E5F5 /* AlarmModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E2961668E5E7571F2171087 /* AlarmModel.swift */; };
+		E6442DB058685A65A8C2DFA3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 03B7A110EDA495E6F8A4A946 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		5D64ED8816044517882182FF /* RecurringAlarmModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecurringAlarmModel.swift; sourceTree = "<group>"; };
+		03B7A110EDA495E6F8A4A946 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1EE1CCD6C7B1274F98970099 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		3E2961668E5E7571F2171087 /* AlarmModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AlarmModel.swift; sourceTree = "<group>"; };
+		709C88CF18C0C0AF53EA3E04 /* WristAlarmApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WristAlarmApp.swift; sourceTree = "<group>"; };
+		B1D123456789ABCDEF123456 /* DofekAccount.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DofekAccount.swift; sourceTree = "<group>"; };
+		4639A6F4A8EE4D55A02AB61D /* DofekAccountSheet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DofekAccountSheet.swift; sourceTree = "<group>"; };
+		D1D69FD37F7BB64C1A4CDED9 /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C5FDEAE351AABCAA217215A4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6CEDB408591B4C75DDFBF5C3 /* Foundation.framework in Frameworks */,
+				C369F5130C4E2D7F0F44A405 /* WhoopBLE in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		776F3419623C9CDE1A8EC44D /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				1EE1CCD6C7B1274F98970099 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		A99E5A521FAFCE8027474EEB /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				776F3419623C9CDE1A8EC44D /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		B0F11A73A32A066AF1140004 /* WristAlarm */ = {
+			isa = PBXGroup;
+			children = (
+				709C88CF18C0C0AF53EA3E04 /* WristAlarmApp.swift */,
+				3E2961668E5E7571F2171087 /* AlarmModel.swift */,
+				5D64ED8816044517882182FF /* RecurringAlarmModel.swift */,
+				D1D69FD37F7BB64C1A4CDED9 /* ContentView.swift */,
+				B1D123456789ABCDEF123456 /* DofekAccount.swift */,
+				4639A6F4A8EE4D55A02AB61D /* DofekAccountSheet.swift */,
+				03B7A110EDA495E6F8A4A946 /* Assets.xcassets */,
+			);
+			name = WristAlarm;
+			path = WristAlarm;
+			sourceTree = "<group>";
+		};
+		B3672F639468DB556D4EB1F4 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7C694259128B016E7C7827F5 /* WristAlarm.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E69550F85D221757290D699F = {
+			isa = PBXGroup;
+			children = (
+				B3672F639468DB556D4EB1F4 /* Products */,
+				A99E5A521FAFCE8027474EEB /* Frameworks */,
+				B0F11A73A32A066AF1140004 /* WristAlarm */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9AC2FD1487026C4E03321DEB /* WristAlarm */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F50558BA886D1F3198F325A4 /* Build configuration list for PBXNativeTarget "WristAlarm" */;
+			buildPhases = (
+				A41311F7CA9F6964EC14AACA /* Sources */,
+				C5FDEAE351AABCAA217215A4 /* Frameworks */,
+				F97725646AB8FF19EC14F3CC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WristAlarm;
+			packageProductDependencies = (
+				849F004C62FA5A738E883724 /* WhoopBLE */,
+			);
+			productName = WristAlarm;
+			productReference = 7C694259128B016E7C7827F5 /* WristAlarm.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C7645B24D10A56F1C14C7EB2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 4F38BADBFD8BC85D53DDA763 /* Build configuration list for PBXProject "WristAlarm" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = E69550F85D221757290D699F;
+			minimizedProjectReferenceProxies = 0;
+			packageReferences = (
+				42CB07AC735F9C2C0501CAC8 /* XCRemoteSwiftPackageReference "whoop-ble-swift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B3672F639468DB556D4EB1F4 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9AC2FD1487026C4E03321DEB /* WristAlarm */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F97725646AB8FF19EC14F3CC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E6442DB058685A65A8C2DFA3 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A41311F7CA9F6964EC14AACA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5AEDC70B7DFC6871041EB96F /* WristAlarmApp.swift in Sources */,
+				D4EA8AA8B8262B53C500E5F5 /* AlarmModel.swift in Sources */,
+				263B8141FD534943A85148D9 /* RecurringAlarmModel.swift in Sources */,
+				77DBA157FB1AFA7FCBE8E85C /* ContentView.swift in Sources */,
+				B1DBUILD456789ABCDEF123456 /* DofekAccount.swift in Sources */,
+				C5998103407B4DF3A5488182 /* DofekAccountSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		283CCD1983F8530EBE3CD474 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		49E9B9C0214FA20894AC6735 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		6A710BEE7D22216E9BA65221 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Wrist Alarm";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Wrist Alarm uses Bluetooth to read and program the vibration alarm on your WHOOP strap.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.asherlc.wristalarm;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B55DED3D53810968D1ADC3AA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Wrist Alarm";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Wrist Alarm uses Bluetooth to read and program the vibration alarm on your WHOOP strap.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.asherlc.wristalarm;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4F38BADBFD8BC85D53DDA763 /* Build configuration list for PBXProject "WristAlarm" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				49E9B9C0214FA20894AC6735 /* Debug */,
+				283CCD1983F8530EBE3CD474 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F50558BA886D1F3198F325A4 /* Build configuration list for PBXNativeTarget "WristAlarm" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B55DED3D53810968D1ADC3AA /* Release */,
+				6A710BEE7D22216E9BA65221 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		42CB07AC735F9C2C0501CAC8 /* XCRemoteSwiftPackageReference "whoop-ble-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Asherlc/whoop-ble-swift.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.1.39;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		849F004C62FA5A738E883724 /* WhoopBLE */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 42CB07AC735F9C2C0501CAC8 /* XCRemoteSwiftPackageReference "whoop-ble-swift" */;
+			productName = WhoopBLE;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C7645B24D10A56F1C14C7EB2 /* Project object */;
+}

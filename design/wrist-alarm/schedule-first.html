@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schedule first | Wrist Alarm</title>
+  <link rel="stylesheet" href="alarm.css">
+</head>
+<body>
+  <div id="wrist-alarm-review">
+    <article class="alarm-phone" data-dc-id="alarm-screen" aria-label="Wrist Alarm schedule">
+      <div class="alarm-status" aria-hidden="true">
+      <span>6:42</span>
+      <span class="alarm-status-icons"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h.01M7 20v-4m5 4v-8m5 8V8m5 12V4"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.86a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2m4-2v2m4-2v2"/></svg></span>
+        </div>
+      <header class="alarm-nav" data-dc-id="navigation">
+      <h2>Wake schedule</h2>
+      <button class="alarm-connection" data-dc-id="connection" type="button" data-action="connection" data-connected="true">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11L12 23V1l5.5 5.5-11 11"/></svg><span data-device>WHOOP connected</span>
+      </button>
+      </header>
+      <main class="alarm-content">
+      <div class="alarm-routine" data-dc-id="repeat-schedule">
+      <div class="alarm-routine-head">
+          <div><div class="alarm-routine-label" data-schedule>Weekdays</div><div class="alarm-routine-detail" data-schedule-time>7:00 AM</div></div>
+          <button class="alarm-text-action" type="button" data-action="edit" data-dc-id="edit-wake-time">Edit schedule</button>
+        </div>
+        <ul class="alarm-week" data-dc-id="repeat-days" aria-label="Recurring wake days">
+          <li data-today="true" aria-label="Monday">M</li><li aria-label="Tuesday">T</li><li aria-label="Wednesday">W</li>
+          <li aria-label="Thursday">T</li><li aria-label="Friday">F</li><li data-weekend="true" aria-label="Saturday, off">S</li>
+          <li data-weekend="true" aria-label="Sunday, off">S</li>
+        </ul>
+      </div>
+      <div class="alarm-next-card" data-dc-id="next-alarm-card">
+      <div><div class="alarm-focus-title" data-heading>Next alarm</div><div class="alarm-date" data-dc-id="wake-date" data-date>Today, Mon, Nov 30</div></div>
+      <div class="alarm-time" data-dc-id="wake-time" data-time aria-live="polite"><strong>7:00</strong><span>AM</span></div>
+      </div>
+      <button class="alarm-button" type="button" data-action="main" data-dc-id="skip-today" data-main><span data-main-label>Skip today</span></button>
+      <button class="alarm-text-action" type="button" data-action="toggle" data-dc-id="schedule-toggle" data-toggle>Turn off schedule</button>
+      <p class="alarm-live" data-dc-id="schedule-feedback" data-live role="status"></p>
+      </main>
+      <div class="alarm-home" aria-hidden="true"></div>
+    </article>
+    <dialog class="alarm-sheet" data-dc-id="edit-sheet" aria-labelledby="alarm-edit-title">
+    <h3 id="alarm-edit-title">Edit wake time</h3>
+    <label>Wake time <input type="time" data-dc-id="wake-time-picker" required value="07:00"></label>
+    <div class="alarm-sheet-actions">
+      <button class="alarm-button" type="button" data-action="cancel">Cancel</button>
+      <button class="alarm-button" type="button" data-action="save" data-dc-id="save-wake-time" data-main>Save</button>
+    </div>
+    </dialog>
+  </div>
+  <script src="alarm.js"></script>
+</body>
+</html>

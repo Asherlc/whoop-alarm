@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "title": "Wrist Alarm",
+  "kind": "prototype",
+  "description": "WHOOP wake alarm layouts. In Preview mode, try Skip today, Undo skip, or the schedule switch.",
+  "artboards": [
+    {
+      "id": "alarm-and-controls",
+      "title": "Alarm + controls",
+      "file": "alarm-and-controls.html",
+      "width": 390,
+      "height": 565,
+      "group": "Wake alarm"
+    },
+    {
+      "id": "alarm-first",
+      "title": "Alarm first",
+      "file": "alarm-first.html",
+      "width": 390,
+      "height": 565,
+      "group": "Wake alarm"
+    },
+    {
+      "id": "schedule-first",
+      "title": "Schedule first",
+      "file": "schedule-first.html",
+      "width": 390,
+      "height": 565,
+      "group": "Wake alarm"
+    }
+  ]
+}
