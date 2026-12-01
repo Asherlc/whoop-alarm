@@ -1,16 +1,12 @@
 # Wrist Alarm Privacy Policy
 
 Wrist Alarm is operated by Asher Cohen. It reads and updates the wake alarm on
-your compatible strap over Bluetooth. The app handles the direct Bluetooth
-connection on your iPhone.
+your compatible strap over Bluetooth. Repeat days, wake time, and an upcoming
+skip are saved in the app's private storage on your iPhone. The app sends the
+next wake time to your strap over Bluetooth.
 
-If you sign in to Dofek, Wrist Alarm sends your Dofek email and password to
-Dofek over HTTPS. The app stores your session token in the iOS Keychain and
-does not persist your password. Wrist Alarm sends your time zone and the
-alarm settings you choose to Dofek to support repeat days and skips. Dofek
-uses your connected WHOOP account to read and update your alarm schedule.
+Wrist Alarm collects no data and has no account sign-in. To remove local
+settings, delete Wrist Alarm from your iPhone. You can clear a programmed wake
+on the strap while it is connected to the app.
 
-You can choose **Disconnect** in the Dofek account sheet to end your session.
-The [Dofek privacy policy](https://dofek.fit/privacy) describes how Dofek
-handles, retains, and deletes service data. For help or to request access to
-or deletion of your data, email [asherlc@asherlc.com](mailto:asherlc@asherlc.com).
+For questions, email [asherlc@asherlc.com](mailto:asherlc@asherlc.com).

@@ -11,11 +11,10 @@
 		5AEDC70B7DFC6871041EB96F /* WristAlarmApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 709C88CF18C0C0AF53EA3E04 /* WristAlarmApp.swift */; };
 		6CEDB408591B4C75DDFBF5C3 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1EE1CCD6C7B1274F98970099 /* Foundation.framework */; };
 		77DBA157FB1AFA7FCBE8E85C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1D69FD37F7BB64C1A4CDED9 /* ContentView.swift */; };
-		B1DBUILD456789ABCDEF123456 /* DofekAccount.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D123456789ABCDEF123456 /* DofekAccount.swift */; };
-		C5998103407B4DF3A5488182 /* DofekAccountSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4639A6F4A8EE4D55A02AB61D /* DofekAccountSheet.swift */; };
 		C369F5130C4E2D7F0F44A405 /* WhoopBLE in Frameworks */ = {isa = PBXBuildFile; productRef = 849F004C62FA5A738E883724 /* WhoopBLE */; };
 		D4EA8AA8B8262B53C500E5F5 /* AlarmModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E2961668E5E7571F2171087 /* AlarmModel.swift */; };
 		E6442DB058685A65A8C2DFA3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 03B7A110EDA495E6F8A4A946 /* Assets.xcassets */; };
+		626AABA58A6243A7A7750001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 626AABA58A6243A7A7750002 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -24,10 +23,9 @@
 		1EE1CCD6C7B1274F98970099 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		3E2961668E5E7571F2171087 /* AlarmModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AlarmModel.swift; sourceTree = "<group>"; };
 		709C88CF18C0C0AF53EA3E04 /* WristAlarmApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WristAlarmApp.swift; sourceTree = "<group>"; };
-		B1D123456789ABCDEF123456 /* DofekAccount.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DofekAccount.swift; sourceTree = "<group>"; };
-		4639A6F4A8EE4D55A02AB61D /* DofekAccountSheet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DofekAccountSheet.swift; sourceTree = "<group>"; };
 		D1D69FD37F7BB64C1A4CDED9 /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		D7AD285D40D64C50937FDB74 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		626AABA58A6243A7A7750002 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -66,10 +64,9 @@
 				3E2961668E5E7571F2171087 /* AlarmModel.swift */,
 				5D64ED8816044517882182FF /* RecurringAlarmModel.swift */,
 				D1D69FD37F7BB64C1A4CDED9 /* ContentView.swift */,
-				B1D123456789ABCDEF123456 /* DofekAccount.swift */,
-				4639A6F4A8EE4D55A02AB61D /* DofekAccountSheet.swift */,
 				03B7A110EDA495E6F8A4A946 /* Assets.xcassets */,
 				D7AD285D40D64C50937FDB74 /* Info.plist */,
+				626AABA58A6243A7A7750002 /* PrivacyInfo.xcprivacy */,
 			);
 			name = WristAlarm;
 			path = WristAlarm;
@@ -153,6 +150,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E6442DB058685A65A8C2DFA3 /* Assets.xcassets in Resources */,
+				626AABA58A6243A7A7750001 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -167,8 +165,6 @@
 				D4EA8AA8B8262B53C500E5F5 /* AlarmModel.swift in Sources */,
 				263B8141FD534943A85148D9 /* RecurringAlarmModel.swift in Sources */,
 				77DBA157FB1AFA7FCBE8E85C /* ContentView.swift in Sources */,
-				B1DBUILD456789ABCDEF123456 /* DofekAccount.swift in Sources */,
-				C5998103407B4DF3A5488182 /* DofekAccountSheet.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
