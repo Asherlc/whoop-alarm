@@ -12,9 +12,15 @@ struct ContentView: View {
     @State private var wakeTime = Date.now
     @State private var isSaving = false
     @State private var saveError: String?
-    @State private var showEditor = false
-    @State private var editingRecurring = false
+    @State private var editorMode: EditorMode?
     @State private var repeatDays: Set<Int> = []
+
+    private enum EditorMode: Identifiable {
+        case oneTime
+        case repeating
+
+        var id: Self { self }
+    }
 
     private static let weekdays = [2, 3, 4, 5, 6, 7, 1]
     private static let privacyPolicy = URL(string: "https://github.com/Asherlc/whoop-alarm/blob/main/PRIVACY.md")!
@@ -58,7 +64,9 @@ struct ContentView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Color(uiColor: .systemGroupedBackground))
-        .sheet(isPresented: $showEditor) { editor }
+        .sheet(item: $editorMode) { mode in
+            editor(repeating: mode == .repeating)
+        }
         .confirmationDialog("Turn off the programmed alarm?", isPresented: $showClearConfirmation, titleVisibility: .visible) {
             Button("Turn off", role: .destructive) {
                 Task {
@@ -367,10 +375,10 @@ struct ContentView: View {
         }
     }
 
-    private var editor: some View {
+    private func editor(repeating: Bool) -> some View {
         NavigationStack {
             Form {
-                if editingRecurring {
+                if repeating {
                     DatePicker("Wake time", selection: $wakeTime, displayedComponents: .hourAndMinute)
                     Section("Repeat days") {
                         repeatRow(repeatDays, editable: true)
@@ -392,19 +400,23 @@ struct ContentView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { showEditor = false }.disabled(isSaving)
+                    Button("Cancel") { editorMode = nil }.disabled(isSaving)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(isSaving ? "Saving…" : "Save", action: save)
-                        .disabled(isSaving || (editingRecurring ? repeatDays.isEmpty || recurring.isBusy : !canControlAlarm))
+                    Button(isSaving ? "Saving…" : "Save", action: repeating ? saveRecurring : save)
+                        .disabled(isSaving || (repeating ? repeatDays.isEmpty || recurring.isBusy : !canControlAlarm))
                 }
             }
         }
         .interactiveDismissDisabled(isSaving)
+        .onAppear { prepareEditor(repeating: repeating) }
     }
 
     private func edit(repeating: Bool) {
-        editingRecurring = repeating
+        editorMode = repeating ? .repeating : .oneTime
+    }
+
+    private func prepareEditor(repeating: Bool) {
         let schedule = recurring.schedule
         repeatDays = schedule?.weekdays ?? Set(Self.weekdays.prefix(5))
         let defaultWake = calendar.nextDate(
@@ -422,14 +434,9 @@ struct ContentView: View {
             wakeTime = model.scheduledAlarm.flatMap { $0 > .now ? $0 : nil } ?? defaultWake
         }
         saveError = nil
-        showEditor = true
     }
 
     private func save() {
-        if editingRecurring {
-            saveRecurring()
-            return
-        }
         guard !isSaving, canControlAlarm else { return }
         guard let minute = calendar.dateInterval(of: .minute, for: wakeTime)?.start, minute > .now else {
             saveError = "Choose a future wake time."
@@ -441,7 +448,7 @@ struct ContentView: View {
         Task {
             defer { isSaving = false }
             if await model.program(at: minute) {
-                showEditor = false
+                editorMode = nil
             } else {
                 saveError = model.message ?? "Couldn't program the wake time. Try again."
             }
@@ -461,7 +468,7 @@ struct ContentView: View {
         Task {
             defer { isSaving = false }
             await recurring.save(schedule, calendar: calendar)
-            showEditor = false
+            editorMode = nil
         }
     }
 }
