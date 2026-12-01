@@ -23,6 +23,13 @@ struct DofekAccountSheet: View {
                 } else {
                     signInContent
                 }
+
+                Section {
+                    Link(
+                        "Privacy Policy",
+                        destination: URL(string: "https://github.com/Asherlc/whoop-alarm/blob/main/PRIVACY.md")!
+                    )
+                }
             }
             .navigationTitle(Text(account.isSignedIn ? "Dofek Account" : "Sign In to Dofek"))
             .navigationBarTitleDisplayMode(.inline)

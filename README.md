@@ -15,6 +15,11 @@ physical iPhone. Pair the strap in the WHOOP app first, then connect in
 Wrist Alarm and grant Bluetooth access. The simulator can run the
 interface. Testing the haptic alarm requires a physical strap.
 
+## Support
+
+For help with Wrist Alarm, email [Asher Cohen](mailto:asherlc@asherlc.com).
+Read the [Wrist Alarm privacy policy](PRIVACY.md) for information about app data.
+
 ## App Store releases
 
 Pull requests run an unsigned Release build. Pushes to `main` archive and
