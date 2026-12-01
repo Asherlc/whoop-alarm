@@ -7,16 +7,35 @@ is available. [WhoopBLE](https://github.com/Asherlc/whoop-ble-swift)
 
 ## Run
 
-Open `WristAlarm.local.xcworkspace` in this checkout and select the
-`WristAlarm` scheme. The workspace uses the local WhoopBLE build from
-[Dofek PR #3568](https://github.com/Asherlc/dofek/pull/3568). Once the
-alarm-enabled package is released, `WristAlarm.xcodeproj` can resolve it
-directly.
+Open `WristAlarm.xcodeproj` and select the `WristAlarm` scheme. Xcode
+resolves the alarm-enabled WhoopBLE package from GitHub.
 
 The app targets iOS 17 or later. Select your signing team to run on a
 physical iPhone. Pair the strap in the WHOOP app first, then connect in
 Wrist Alarm and grant Bluetooth access. The simulator can run the
 interface. Testing the haptic alarm requires a physical strap.
+
+## App Store releases
+
+Pull requests run an unsigned Release build. Pushes to `main` archive and
+sign the app, verify the Bluetooth configuration in the IPA, and upload the
+next build number to App Store Connect. Once processing finishes, the latest
+commit on `main` attaches its build to the matching editable version,
+validates the listing, and submits for automatic release after Apple approves it.
+
+Create or prepare the matching iOS version in App Store Connect before
+releasing. The version comes from the Xcode target's `MARKETING_VERSION`.
+When that version is already in review or available on the store, the workflow
+still uploads the new build. Increment the marketing version and prepare its
+listing to submit the next update. If listing validation fails, fill in the
+reported fields in App Store Connect and rerun the release.
+
+The workflow uses the `app-store-connect` GitHub environment, restricted to
+`main`. Its secrets are `ASC_KEY_ID`, `ASC_ISSUER_ID`, and `ASC_PRIVATE_KEY`
+for App Store Connect, plus `APPSTORE_CERTIFICATES_FILE_BASE64`,
+`APPSTORE_CERTIFICATES_PASSWORD`, and `APPSTORE_PROVISIONING_PROFILE_BASE64`
+for signing. The certificate and profile must match the Wrist Alarm bundle
+identifier and Apple Developer team.
 
 ## Repeat days and skipping a wake
 

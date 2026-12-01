@@ -1,0 +1,15 @@
+{
+  "originHash" : "83921187af5ab705a444af15a1e4ca6401d53c763a38296916447646ce0534a4",
+  "pins" : [
+    {
+      "identity" : "whoop-ble-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Asherlc/whoop-ble-swift.git",
+      "state" : {
+        "revision" : "4e98f0afc1e26829b53e06959af7d90d075adac9",
+        "version" : "0.1.40"
+      }
+    }
+  ],
+  "version" : 3
+}
