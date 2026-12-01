@@ -2,50 +2,38 @@ import SwiftUI
 
 struct ContentView: View {
     let model: AlarmModel
-    let account: DofekAccount
     let recurring: RecurringAlarmModel
 
     @Environment(\.calendar) private var calendar
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.timeZone) private var timezone
     @Environment(\.scenePhase) private var scenePhase
     @ScaledMetric(relativeTo: .largeTitle) private var alarmTimeSize = 60.0
     @State private var showClearConfirmation = false
     @State private var wakeTime = Date.now
     @State private var isSaving = false
     @State private var saveError: String?
-    @State private var sheetRoute: SheetRoute?
-    @State private var editingRecurring = false
-    @State private var repeatDays: Set<String> = []
-    @State private var editedSchedule: DofekAlarmSchedule?
+    @State private var editorMode: EditorMode?
+    @State private var repeatDays: Set<Int> = []
 
-    private enum SheetRoute: Identifiable {
-        case account
-        case editor
+    private enum EditorMode: Identifiable {
+        case oneTime
+        case repeating
 
         var id: Self { self }
     }
 
-    private static let weekdays = [
-        "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY",
-    ]
+    private static let weekdays = [2, 3, 4, 5, 6, 7, 1]
+    private static let privacyPolicy = URL(string: "https://github.com/Asherlc/whoop-alarm/blob/main/PRIVACY.md")!
 
     private let alarmGreen = Color(red: 0.11, green: 0.24, blue: 0.18)
 
-    private var canControlAlarm: Bool { model.isConnected && !model.isBusy }
-    private var skipLabel: String {
-        if let wake = recurring.state?.nextWake?.date, !calendar.isDateInToday(wake) {
-            return "Skip next"
-        }
-        return "Skip today"
-    }
+    private var canControlAlarm: Bool { model.isConnected && !model.isBusy && !recurring.isBusy }
 
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
                 header
                 alarmCard
-                accountEntry
                 controls
 
                 if let event = model.lastEvent {
@@ -67,31 +55,23 @@ struct ContentView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
-                if let message = recurring.message {
-                    Text(message)
-                        .font(.footnote)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
+                Link("Privacy Policy", destination: Self.privacyPolicy)
+                    .font(.footnote)
+                    .frame(minHeight: 44)
             }
             .frame(maxWidth: 520)
             .padding(16)
             .frame(maxWidth: .infinity)
         }
         .background(Color(uiColor: .systemGroupedBackground))
-        .sheet(item: $sheetRoute) { route in
-            switch route {
-            case .account:
-                DofekAccountSheet()
-                    .environment(account)
-            case .editor:
-                editor
-            }
+        .sheet(item: $editorMode) { mode in
+            editor(repeating: mode == .repeating)
         }
         .confirmationDialog("Turn off the programmed alarm?", isPresented: $showClearConfirmation, titleVisibility: .visible) {
             Button("Turn off", role: .destructive) {
                 Task {
-                    if recurring.state?.enabled == true {
-                        await recurring.setEnabled(false, timezone: timezone)
+                    if recurring.schedule?.enabled == true {
+                        await recurring.setEnabled(false, calendar: calendar)
                     } else {
                         await model.clear()
                     }
@@ -99,26 +79,25 @@ struct ContentView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text(recurring.state?.enabled == true
-                ? "This turns off your WHOOP schedule in Dofek and clears its programmed wake on the connected strap."
+            Text(recurring.schedule?.enabled == true
+                ? "The repeat alarm turns off on your iPhone. Connect the strap to clear its programmed wake."
                 : "This clears the wake time stored on the strap.")
         }
         .task { await model.observeEvents() }
         .task { await model.monitorConnection() }
-        .task(id: account.isSignedIn) { await recurring.accountChanged(timezone: timezone) }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
-                Task { await recurring.refresh(timezone: timezone) }
+                Task { await recurring.synchronize(calendar: calendar) }
             }
         }
         .onChange(of: model.lastFiredWake) { _, wake in
             if let wake {
-                Task { await recurring.armAfterFiring(wake, timezone: timezone) }
+                Task { await recurring.armAfterFiring(wake, calendar: calendar) }
             }
         }
-        .onChange(of: model.connectedDeviceID) { _, device in
-            if device != nil {
-                Task { await recurring.refresh(timezone: timezone) }
+        .onChange(of: model.hasReadAlarm) { _, hasReadAlarm in
+            if hasReadAlarm {
+                Task { await recurring.synchronize(calendar: calendar) }
             }
         }
     }
@@ -205,61 +184,34 @@ struct ContentView: View {
         .accessibilityElement(children: .combine)
     }
 
-    // Dofek account entry — compact, accessible, near alarm settings
-    private var accountEntry: some View {
-        Button(action: { sheetRoute = .account }) {
-            HStack(spacing: 10) {
-                Image(systemName: account.isSignedIn ? "person.crop.circle.badge.checkmark" : "person.crop.circle")
-                    .foregroundStyle(account.isSignedIn ? .green : .secondary)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Dofek account")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.primary)
-                    Text(account.isSignedIn ? "Signed in" : "Sign in to sync alarms")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.tertiary)
-                    .accessibilityHidden(true)
-            }
-            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
-        .accessibilityLabel(account.isSignedIn ? "Dofek account, signed in" : "Sign in to Dofek account")
-        .accessibilityHint("Opens Dofek account settings")
-        .disabled(recurring.isBusy)
-    }
-
     private var controls: some View {
         let row = dynamicTypeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(spacing: 8))
             : AnyLayout(HStackLayout(spacing: 8))
+        let schedule = recurring.schedule
+        let repeating = schedule?.enabled == true
 
         return VStack(alignment: .leading, spacing: 12) {
-            if let state = recurring.state {
-                recurringHeader(state)
-            } else if model.scheduledAlarm != nil {
-                Toggle(isOn: Binding(get: { true }, set: { if !$0 { showClearConfirmation = true } })) {
-                    Text("One-time alarm").font(.headline)
-                }
-                .tint(.green)
-                .disabled(!canControlAlarm)
-                .accessibilityHint("Turn off to clear the stored wake time")
-            } else {
-                Text("One-time alarm").font(.headline)
-                    .accessibilityAddTraits(.isHeader)
+            if let schedule {
+                repeatHeader(schedule)
             }
 
-            if recurring.state == nil, let alarm = model.scheduledAlarm, alarm > .now, !dynamicTypeSize.isAccessibilitySize {
-                weekStrip(for: alarm)
+            if !repeating {
+                if model.scheduledAlarm != nil && !recurring.canSyncConnectedStrap {
+                    Toggle(isOn: Binding(get: { true }, set: { if !$0 { showClearConfirmation = true } })) {
+                        Text("One-time alarm").font(.headline)
+                    }
+                    .tint(.green)
+                    .disabled(!canControlAlarm)
+                    .accessibilityHint("Turn off to clear the stored wake time")
+                } else if schedule == nil {
+                    Text("One-time alarm").font(.headline)
+                        .accessibilityAddTraits(.isHeader)
+                }
+
+                if let alarm = model.scheduledAlarm, alarm > .now, !dynamicTypeSize.isAccessibilitySize {
+                    weekStrip(for: alarm)
+                }
             }
 
             if model.isVibrating {
@@ -267,33 +219,42 @@ struct ContentView: View {
             }
 
             row {
-                Button {
-                    Task { await recurring.skip(timezone: timezone) }
-                } label: {
-                    Text(skipLabel)
+                if repeating {
+                    Button {
+                        Task { await recurring.skip(calendar: calendar) }
+                    } label: {
+                        Text("Skip next").frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(recurring.isBusy || recurring.upcomingSkip(calendar: calendar) != nil
+                              || recurring.nextWake(calendar: calendar) == nil)
+                } else {
+                    Button { edit(repeating: false) } label: {
+                        Text(model.scheduledAlarm == nil ? "Set alarm" : "Edit time")
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(!canControlAlarm || recurring.canSyncConnectedStrap)
+                }
+
+                Button { edit(repeating: true) } label: {
+                    Text(schedule == nil ? "Repeat days" : "Edit schedule")
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.bordered)
-                .disabled(!recurring.canSkip)
+                .disabled(recurring.isBusy)
+            }
 
-                Button(action: edit) {
-                    Text(recurring.state != nil ? "Edit schedule" : (model.scheduledAlarm == nil ? "Set alarm" : "Edit time"))
-                        .frame(maxWidth: .infinity, minHeight: 44)
+            if recurring.needsStrapSync(calendar: calendar) {
+                if recurring.canSyncConnectedStrap {
+                    Button("Sync strap") { Task { await recurring.synchronize(calendar: calendar, explicit: true) } }
+                        .buttonStyle(.bordered)
+                        .disabled(!canControlAlarm)
+                } else {
+                    Text("Connect your strap to sync the alarm change.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
-                .buttonStyle(.borderedProminent)
-                .disabled(recurring.state != nil ? recurring.isBusy : !canControlAlarm)
-            }
-
-            if recurring.state == nil {
-                Text(account.isSignedIn ? "Load your Dofek schedule to skip a wake." : "Sign in to Dofek to manage repeat days and skip a wake.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-
-            if recurring.needsStrapSync {
-                Button("Sync strap") { Task { await recurring.synchronize(timezone: timezone) } }
-                    .buttonStyle(.bordered)
-                    .disabled(!canControlAlarm || recurring.isBusy)
             }
 
             row { secondaryControls }
@@ -306,72 +267,52 @@ struct ContentView: View {
     @ViewBuilder
     private var secondaryControls: some View {
         Button {
-            Task {
-                await model.refresh()
-                await recurring.refresh(timezone: timezone)
-            }
+            Task { await model.refresh() }
         } label: {
-            Label(account.isSignedIn ? "Refresh" : "Read alarm", systemImage: "arrow.clockwise")
+            Label("Read alarm", systemImage: "arrow.clockwise")
                 .frame(maxWidth: .infinity, minHeight: 44)
         }
         .buttonStyle(.bordered)
-        .disabled(recurring.isBusy || (!canControlAlarm && !account.isSignedIn))
+        .disabled(!canControlAlarm)
 
         if !model.isVibrating {
             stopButton.buttonStyle(.bordered)
         }
     }
 
-    private func recurringHeader(_ state: DofekAlarmState) -> some View {
+    private func repeatHeader(_ schedule: RepeatAlarmSchedule) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Toggle(isOn: Binding(get: { state.enabled }, set: { enabled in
+            Toggle(isOn: Binding(get: { schedule.enabled }, set: { enabled in
                 if enabled {
-                    Task { await recurring.setEnabled(true, timezone: timezone) }
+                    Task { await recurring.setEnabled(true, calendar: calendar) }
                 } else {
                     showClearConfirmation = true
                 }
             })) {
-                Text("Wake schedule").font(.headline)
+                Text("Repeat alarm").font(.headline)
             }
             .tint(.green)
             .disabled(recurring.isBusy)
 
-            if let schedule = state.schedules.first(where: { $0.id == state.nextWake?.scheduleId })
-                ?? state.schedules.first {
-                repeatRow(Set(schedule.days), editable: false)
-            }
+            repeatRow(schedule.weekdays, editable: false)
 
-            if let skipped = state.skippedWake?.date {
-                let synchronized = state.nextWake?.date.map { $0 == model.scheduledAlarm } ?? false
-                Text(synchronized
-                    ? "Skipped \(skipped.formatted(.dateTime.weekday().month(.abbreviated).day()))"
-                    : "Skip saved in Dofek. Sync the strap to finish.")
+            if let skipped = recurring.upcomingSkip(calendar: calendar) {
+                Text("Skip planned for \(skipped.formatted(.dateTime.weekday().month(.abbreviated).day()))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            if let next = state.nextWake?.date, next != model.scheduledAlarm {
-                Text("Dofek next wake: \(next.formatted(date: .abbreviated, time: .shortened))")
+            if let next = recurring.nextWake(calendar: calendar), next != model.scheduledAlarm {
+                Text("Next repeat wake: \(next.formatted(date: .abbreviated, time: .shortened))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-            }
-            if state.hasOtherActiveAlarms {
-                Text("Other WHOOP alarms are active. Manage them in the WHOOP app.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            if !state.enabled && model.scheduledAlarm != nil && !recurring.needsStrapSync {
-                Button("Clear strap wake", role: .destructive) { showClearConfirmation = true }
-                    .buttonStyle(.bordered)
-                    .disabled(!canControlAlarm || recurring.isBusy)
             }
         }
     }
 
-    private func repeatRow(_ enabledDays: Set<String>, editable: Bool) -> some View {
+    private func repeatRow(_ enabledDays: Set<Int>, editable: Bool) -> some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 75 : 38), spacing: 4)], spacing: 4) {
-            ForEach(Self.weekdays.indices, id: \.self) { index in
-                let day = Self.weekdays[index]
-                let weekday = (index + 1) % 7
+            ForEach(Self.weekdays, id: \.self) { day in
+                let weekday = day - 1
                 let selected = enabledDays.contains(day)
                 if editable {
                     Button {
@@ -434,10 +375,10 @@ struct ContentView: View {
         }
     }
 
-    private var editor: some View {
+    private func editor(repeating: Bool) -> some View {
         NavigationStack {
             Form {
-                if editingRecurring {
+                if repeating {
                     DatePicker("Wake time", selection: $wakeTime, displayedComponents: .hourAndMinute)
                     Section("Repeat days") {
                         repeatRow(repeatDays, editable: true)
@@ -459,40 +400,43 @@ struct ContentView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { sheetRoute = nil }.disabled(isSaving)
+                    Button("Cancel") { editorMode = nil }.disabled(isSaving)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(isSaving ? "Saving…" : "Save", action: save)
-                        .disabled(isSaving || (editingRecurring ? repeatDays.isEmpty || recurring.isBusy : !canControlAlarm))
+                    Button(isSaving ? "Saving…" : "Save", action: repeating ? saveRecurring : save)
+                        .disabled(isSaving || (repeating ? repeatDays.isEmpty || recurring.isBusy : !canControlAlarm))
                 }
             }
         }
         .interactiveDismissDisabled(isSaving)
+        .onAppear { prepareEditor(repeating: repeating) }
     }
 
-    private func edit() {
-        editingRecurring = recurring.state != nil
-        let state = recurring.state
-        editedSchedule = state?.schedules.first(where: { $0.id == state?.nextWake?.scheduleId })
-            ?? state?.schedules.first
-        repeatDays = Set(editedSchedule?.days ?? Array(Self.weekdays.prefix(5)))
+    private func edit(repeating: Bool) {
+        editorMode = repeating ? .repeating : .oneTime
+    }
 
-        let components = editedSchedule?.wakeTime.split(separator: ":").compactMap { Int($0) } ?? []
-        let time = components.count == 3
-            ? calendar.date(bySettingHour: components[0], minute: components[1], second: 0, of: .now)
-            : nil
-        wakeTime = time ?? model.scheduledAlarm.flatMap { $0 > .now ? $0 : nil }
-            ?? calendar.nextDate(after: .now, matching: DateComponents(hour: 7, minute: 0), matchingPolicy: .nextTime)
-            ?? .now.addingTimeInterval(3600)
+    private func prepareEditor(repeating: Bool) {
+        let schedule = recurring.schedule
+        repeatDays = schedule?.weekdays ?? Set(Self.weekdays.prefix(5))
+        let defaultWake = calendar.nextDate(
+            after: .now,
+            matching: DateComponents(hour: 7, minute: 0),
+            matchingPolicy: .nextTime
+        ) ?? .now.addingTimeInterval(3600)
+        if repeating, let schedule {
+            wakeTime = calendar.nextDate(
+                after: .now,
+                matching: DateComponents(hour: schedule.hour, minute: schedule.minute),
+                matchingPolicy: .strict
+            ) ?? defaultWake
+        } else {
+            wakeTime = model.scheduledAlarm.flatMap { $0 > .now ? $0 : nil } ?? defaultWake
+        }
         saveError = nil
-        sheetRoute = .editor
     }
 
     private func save() {
-        if editingRecurring {
-            saveRecurring()
-            return
-        }
         guard !isSaving, canControlAlarm else { return }
         guard let minute = calendar.dateInterval(of: .minute, for: wakeTime)?.start, minute > .now else {
             saveError = "Choose a future wake time."
@@ -504,7 +448,7 @@ struct ContentView: View {
         Task {
             defer { isSaving = false }
             if await model.program(at: minute) {
-                sheetRoute = nil
+                editorMode = nil
             } else {
                 saveError = model.message ?? "Couldn't program the wake time. Try again."
             }
@@ -514,20 +458,17 @@ struct ContentView: View {
     private func saveRecurring() {
         guard !isSaving, !repeatDays.isEmpty else { return }
         let time = calendar.dateComponents([.hour, .minute], from: wakeTime)
-        let schedule = DofekAlarmSchedule(
-            id: editedSchedule?.id,
-            wakeTime: String(format: "%02d:%02d:00", time.hour ?? 7, time.minute ?? 0),
-            enabled: editedSchedule?.enabled ?? true,
-            days: Self.weekdays.filter { repeatDays.contains($0) }
+        let schedule = RepeatAlarmSchedule(
+            enabled: recurring.schedule?.enabled ?? true,
+            hour: time.hour ?? 7,
+            minute: time.minute ?? 0,
+            weekdays: repeatDays
         )
         isSaving = true
         Task {
             defer { isSaving = false }
-            if await recurring.save(schedule, timezone: timezone) {
-                sheetRoute = nil
-            } else {
-                saveError = recurring.message ?? "Couldn’t save the Dofek schedule."
-            }
+            await recurring.save(schedule, calendar: calendar)
+            editorMode = nil
         }
     }
 }

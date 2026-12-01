@@ -15,6 +15,11 @@ physical iPhone. Pair the strap in the WHOOP app first, then connect in
 Wrist Alarm and grant Bluetooth access. The simulator can run the
 interface. Testing the haptic alarm requires a physical strap.
 
+## Support
+
+For help with Wrist Alarm, email [Asher Cohen](mailto:asherlc@asherlc.com).
+Read the [Wrist Alarm privacy policy](PRIVACY.md) for information about app data.
+
 ## App Store releases
 
 Pull requests run an unsigned Release build. Pushes to `main` archive and
@@ -39,15 +44,11 @@ identifier and Apple Developer team.
 
 ## Repeat days and skipping a wake
 
-Sign in to Dofek with the account that has your WHOOP connected.
-**Edit schedule** sets the fixed wake time and repeat days. **Sync strap**
-programs the next wake time when the strap and Dofek differ. The next
-alarm card shows the time the strap reported back.
+**Repeat days** saves a wake time and selected weekdays on your iPhone.
+**Skip next** skips one occurrence. Wrist Alarm programs one wake at a time
+over Bluetooth and shows the time the strap confirmed. When a change needs
+to sync, connect the strap and use **Sync strap** if prompted.
 
-**Skip today** or **Skip next** targets the matching upcoming wake. Dofek
-applies a temporary override and Wrist Alarm programs the following wake
-on the strap at the scheduled time.
-If Bluetooth drops after Dofek accepts the skip, reconnect and tap
-**Sync strap**. The phone must be able to reach the strap to load later
-occurrences. This flow depends on the Dofek alarm API being deployed.
-[WHOOP alarm protocol notes](https://github.com/Asherlc/dofek/blob/5c00ca2c6f3f9ca2e68ed8596666548416a37bd3/docs/whoop-ble-protocol.md#haptic-alarms)
+The strap can fire the armed wake on its own. Keep the phone within
+Bluetooth range after a wake so Wrist Alarm can program the next one.
+If the app or strap disconnects, reopen Wrist Alarm and reconnect to sync.
