@@ -27,6 +27,7 @@
 		B1D123456789ABCDEF123456 /* DofekAccount.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DofekAccount.swift; sourceTree = "<group>"; };
 		4639A6F4A8EE4D55A02AB61D /* DofekAccountSheet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DofekAccountSheet.swift; sourceTree = "<group>"; };
 		D1D69FD37F7BB64C1A4CDED9 /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		D7AD285D40D64C50937FDB74 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -68,6 +69,7 @@
 				B1D123456789ABCDEF123456 /* DofekAccount.swift */,
 				4639A6F4A8EE4D55A02AB61D /* DofekAccountSheet.swift */,
 				03B7A110EDA495E6F8A4A946 /* Assets.xcassets */,
+				D7AD285D40D64C50937FDB74 /* Info.plist */,
 			);
 			name = WristAlarm;
 			path = WristAlarm;
@@ -297,6 +299,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WristAlarm/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Wrist Alarm";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Wrist Alarm uses Bluetooth to read and program the vibration alarm on your WHOOP strap.";
@@ -305,7 +308,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.asherlc.wristalarm;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -323,6 +326,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WristAlarm/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Wrist Alarm";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Wrist Alarm uses Bluetooth to read and program the vibration alarm on your WHOOP strap.";
@@ -331,7 +335,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.asherlc.wristalarm;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -369,8 +373,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Asherlc/whoop-ble-swift.git";
 			requirement = {
-				kind = upToNextMinorVersion;
-				minimumVersion = 0.1.39;
+				kind = exactVersion;
+				version = 0.1.40;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

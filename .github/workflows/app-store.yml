@@ -1,0 +1,143 @@
+name: iOS CI and App Store release
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request'
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and verify the app
+        run: |
+          xcodebuild -project WristAlarm.xcodeproj -scheme WristAlarm \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/build" CODE_SIGNING_ALLOWED=NO build
+          plist="$RUNNER_TEMP/build/Build/Products/Release-iphoneos/WristAlarm.app/Info.plist"
+          test "$(plutil -extract UIBackgroundModes.0 raw "$plist")" = bluetooth-central
+          test -n "$(plutil -extract NSBluetoothAlwaysUsageDescription raw "$plist")"
+
+  release:
+    if: github.event_name == 'push'
+    runs-on: xcode-27
+    timeout-minutes: 60
+    environment: app-store-connect
+    concurrency:
+      group: wrist-alarm-app-store
+      queue: max
+    env:
+      ASC_APP_ID: '6841266730'
+      APPLE_TEAM_ID: '68LEL35DQ9'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: rudrankriyam/setup-asc@5358c70a27a3f0d1517604b0f1fdc43e70c1cc4d # v1
+        with:
+          version: '5.16.0'
+      - uses: Apple-Actions/import-codesign-certs@5142e029c445c10ffc7149d172e540235a065466 # v7.0.0
+        with:
+          p12-file-base64: ${{ secrets.APPSTORE_CERTIFICATES_FILE_BASE64 }}
+          p12-password: ${{ secrets.APPSTORE_CERTIFICATES_PASSWORD }}
+      - name: Install the App Store provisioning profile
+        id: signing
+        env:
+          PROFILE_BASE64: ${{ secrets.APPSTORE_PROVISIONING_PROFILE_BASE64 }}
+        run: |
+          set -o pipefail
+          : "${PROFILE_BASE64:?Set APPSTORE_PROVISIONING_PROFILE_BASE64}"
+          profile="$RUNNER_TEMP/WristAlarm.mobileprovision"
+          printf '%s' "$PROFILE_BASE64" | base64 --decode > "$profile"
+          name=$(asc profiles local install --path "$profile" | jq -er .profile.name)
+          echo "profile=$name" >> "$GITHUB_OUTPUT"
+      - name: Select the next build number
+        id: build-number
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          set -o pipefail
+          number=$(asc builds next-build-number --platform IOS | jq -er .nextBuildNumber)
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+      - name: Archive, sign, and check the IPA
+        env:
+          BUILD_NUMBER: ${{ steps.build-number.outputs.number }}
+          PROFILE: ${{ steps.signing.outputs.profile }}
+        run: |
+          set -o pipefail
+          archive="$RUNNER_TEMP/WristAlarm.xcarchive"
+          ipa="$RUNNER_TEMP/WristAlarm.ipa"
+          asc xcode archive --project WristAlarm.xcodeproj --scheme WristAlarm --configuration Release \
+            --archive-path "$archive" --xcodebuild-flag=-destination --xcodebuild-flag=generic/platform=iOS \
+            --xcodebuild-flag="DEVELOPMENT_TEAM=$APPLE_TEAM_ID" \
+            --xcodebuild-flag=CODE_SIGN_STYLE=Manual --xcodebuild-flag='CODE_SIGN_IDENTITY=Apple Distribution' \
+            --xcodebuild-flag="PROVISIONING_PROFILE_SPECIFIER=$PROFILE" \
+            --xcodebuild-flag="CURRENT_PROJECT_VERSION=$BUILD_NUMBER"
+          codesign --verify --deep --strict "$archive/Products/Applications/WristAlarm.app"
+          asc xcode export --archive-path "$archive" --ipa-path "$ipa" --signing-style manual
+          plist="$RUNNER_TEMP/WristAlarm-IPA.plist"
+          unzip -p "$ipa" Payload/WristAlarm.app/Info.plist > "$plist"
+          test "$(plutil -extract UIBackgroundModes.0 raw "$plist")" = bluetooth-central
+          test -n "$(plutil -extract NSBluetoothAlwaysUsageDescription raw "$plist")"
+      - name: Upload to App Store Connect
+        id: upload
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          set -o pipefail
+          version=$(plutil -extract CFBundleShortVersionString raw "$RUNNER_TEMP/WristAlarm-IPA.plist")
+          build=$(asc builds upload --ipa "$RUNNER_TEMP/WristAlarm.ipa" --wait | jq -er .buildId)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+      - name: Validate and submit for automatic release after approval
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          APP_VERSION: ${{ steps.upload.outputs.version }}
+          BUILD_ID: ${{ steps.upload.outputs.build }}
+        run: |
+          set -o pipefail
+          versions=$(asc versions list --platform IOS --version "$APP_VERSION")
+          version=$(jq -er '.data[0]' <<< "$versions") || {
+            echo "::error::Prepare iOS version $APP_VERSION in App Store Connect. The build was uploaded."
+            exit 1
+          }
+          state=$(jq -er '.attributes.appVersionState' <<< "$version")
+          case "$state" in
+            PREPARE_FOR_SUBMISSION|READY_FOR_REVIEW|REJECTED|METADATA_REJECTED|DEVELOPER_REJECTED)
+              ;;
+            *)
+              echo "::notice::Version $APP_VERSION is $state. The build was uploaded without a new review submission."
+              exit 0
+              ;;
+          esac
+          main_sha=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [[ "$main_sha" != "$GITHUB_SHA" ]]; then
+            echo "::notice::A newer commit is on main. Its run will handle submission."
+            exit 0
+          fi
+          version_id=$(jq -er .id <<< "$version")
+          asc versions attach-build --version-id "$version_id" --build-id "$BUILD_ID"
+          asc validate --version-id "$version_id" --ipa "$RUNNER_TEMP/WristAlarm.ipa" --output table
+          if [[ "$(jq -er .attributes.releaseType <<< "$version")" != AFTER_APPROVAL ]]; then
+            asc versions update --version-id "$version_id" --release-type AFTER_APPROVAL
+          fi
+          asc review submit --version-id "$version_id" --build-id "$BUILD_ID" --dry-run --output table
+          asc review submit --version-id "$version_id" --build-id "$BUILD_ID" --confirm
