@@ -23,7 +23,7 @@ struct ContentView: View {
     }
 
     private static let weekdays = [2, 3, 4, 5, 6, 7, 1]
-    private static let privacyPolicy = URL(string: "https://github.com/Asherlc/whoop-alarm/blob/main/PRIVACY.md")!
+    private static let privacyPolicy = URL(string: "https://raw.githubusercontent.com/Asherlc/whoop-alarm/refs/heads/main/PRIVACY.md")!
 
     private let alarmGreen = Color(red: 0.11, green: 0.24, blue: 0.18)
 
