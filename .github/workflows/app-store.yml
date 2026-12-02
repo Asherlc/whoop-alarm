@@ -5,6 +5,7 @@ on:
     branches: [main]
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -31,7 +32,7 @@ jobs:
           test -n "$(plutil -extract NSBluetoothAlwaysUsageDescription raw "$plist")"
 
   release:
-    if: github.event_name == 'push'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: xcode-27
     timeout-minutes: 60
     environment: app-store-connect
@@ -105,7 +106,16 @@ jobs:
           build=$(asc builds upload --ipa "$RUNNER_TEMP/WristAlarm.ipa" --wait | jq -er .buildId)
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "build=$build" >> "$GITHUB_OUTPUT"
+      - name: Distribute to TestFlight
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          BUILD_ID: ${{ steps.upload.outputs.build }}
+          TESTFLIGHT_GROUP_ID: '7a7586c9-24f3-4260-a133-f0c2bc6bd5cf'
+        run: asc builds add-groups --build-id "$BUILD_ID" --group "$TESTFLIGHT_GROUP_ID"
       - name: Validate and submit for automatic release after approval
+        if: github.event_name == 'workflow_dispatch'
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
