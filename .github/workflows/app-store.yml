@@ -140,8 +140,8 @@ jobs:
           esac
           main_sha=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
           if [[ "$main_sha" != "$GITHUB_SHA" ]]; then
-            echo "::notice::A newer commit is on main. Its run will handle submission."
-            exit 0
+            echo "::error::Main advanced during this run. Run the workflow again on main to submit for App Store review."
+            exit 1
           fi
           version_id=$(jq -er .id <<< "$version")
           asc versions attach-build --version-id "$version_id" --build-id "$BUILD_ID"
