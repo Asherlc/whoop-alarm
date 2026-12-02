@@ -22,11 +22,17 @@ Read the [Wrist Alarm privacy policy](PRIVACY.md) for information about app data
 
 ## App Store releases
 
-Pull requests run an unsigned Release build. Pushes to `main` archive and
-sign the app, verify the Bluetooth configuration in the IPA, and upload the
-next build number to App Store Connect. Once processing finishes, the latest
-commit on `main` attaches its build to the matching editable version,
-validates the listing, and submits for automatic release after Apple approves it.
+Pull requests run an unsigned Release build. Every push to `main` archives and
+signs the app, verifies the Bluetooth configuration in the IPA, uploads the
+next build number to App Store Connect, and distributes the processed build to
+the Internal Testing TestFlight group.
+
+Run the workflow manually on `main` to submit for App Store review (GitHub
+Actions → *iOS CI and App Store release* → **Run workflow**, selecting the
+`main` branch). A manual run does everything a push does and then attaches the
+build to the matching editable version, validates the listing, and submits for
+automatic release after Apple approves it. Use this once the listing and demo
+video are ready.
 
 Create or prepare the matching iOS version in App Store Connect before
 releasing. The version comes from the Xcode target's `MARKETING_VERSION`.
